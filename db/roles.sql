@@ -45,6 +45,8 @@ GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO tareas_ro;
 ALTER DEFAULT PRIVILEGES FOR ROLE tareas_owner IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO tareas_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE tareas_owner IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO tareas_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE tareas_owner IN SCHEMA public GRANT SELECT ON TABLES TO tareas_ro;
+-- pg_dump necesita leer el estado de las secuencias (hallazgo del primer respaldo en producción)
+ALTER DEFAULT PRIVILEGES FOR ROLE tareas_owner IN SCHEMA public GRANT SELECT ON SEQUENCES TO tareas_ro;
 -- La tabla de control de migraciones no la necesita la app
 SELECT 'REVOKE ALL ON TABLE public.schema_migrations FROM tareas_app' WHERE to_regclass('public.schema_migrations') IS NOT NULL \gexec
 

@@ -1,0 +1,13 @@
+# Plantilla SIN valores reales. Copiar a .env (ignorado por git) para desarrollo local.
+# En producción cada valor se define en Render → Environment (o como secreto de GitHub Actions).
+NODE_ENV=development
+PORT=3000                                  # Render inyecta PORT; no fijarlo en producción
+DATABASE_URL=postgres://tareas_app:<clave>@<host>/tareas?sslmode=require          # rol de mínimo privilegio
+MIGRATION_DATABASE_URL=postgres://tareas_owner:<clave>@<host>/tareas?sslmode=require  # solo CI/CD
+DB_SSL=true                                # false solo para PostgreSQL local
+DB_POOL_MAX=10
+CORS_ORIGINS=http://localhost:5173         # lista separada por comas, sin "*"
+METRICS_TOKEN=<token-largo-aleatorio>      # protege /metrics
+RATE_LIMIT_PER_MIN=300
+LOAD_TEST_TOKEN=<token-largo-aleatorio>    # exime del rate limit a las pruebas de carga autorizadas
+LOG_LEVEL=info

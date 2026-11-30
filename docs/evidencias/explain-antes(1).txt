@@ -1,0 +1,12 @@
+                                                   QUERY PLAN                                                    
+-----------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1152.95..1153.13 rows=73 width=500) (actual time=49.162..59.596 rows=69089 loops=1)
+   Sort Key: creado_en DESC
+   Sort Method: external merge  Disk: 3648kB
+   ->  Seq Scan on tareas  (cost=0.00..1150.69 rows=73 width=500) (actual time=0.016..21.057 rows=69089 loops=1)
+         Filter: ((estado)::text = 'pendiente'::text)
+         Rows Removed by Filter: 33334
+ Planning Time: 0.269 ms
+ Execution Time: 63.343 ms
+(8 rows)
+
