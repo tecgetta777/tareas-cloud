@@ -1,3 +1,0 @@
-{"level":30,"time":1796001994611,"pid":1585,"hostname":"vm","req":{"id":"dae511fc-6212-4b2c-b4a2-c32aa0a5a40b","method":"GET","url":"/api/tareas?limite=1"},"res":{"statusCode":429},"responseTime":0,"msg":"request completed"}
-{"level":30,"time":1796001994617,"pid":1585,"hostname":"vm","req":{"id":"c0ceb22b-ae61-46de-9806-4d30e995075b","method":"GET","url":"/api/tareas?limite=1"},"res":{"statusCode":429},"responseTime":0,"msg":"request completed"}
-{"level":30,"time":1796001994624,"pid":1585,"hostname":"vm","req":{"id":"8fc2e376-59ca-4dc4-b017-6d87e5a3664f","method":"GET","url":"/api/tareas?limite=1"},"res":{"statusCode":429},"responseTime":1,"msg":"request completed"}

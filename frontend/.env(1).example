@@ -1,2 +1,0 @@
-# Copiar a .env.local para desarrollo. En Vercel se define por entorno (Production / Preview).
-VITE_API_URL=http://localhost:3000

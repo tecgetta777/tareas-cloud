@@ -1,9 +1,0 @@
-                                                                   QUERY PLAN                                                                   
-------------------------------------------------------------------------------------------------------------------------------------------------
- Limit  (cost=0.41..3.81 rows=21 width=54) (actual time=0.027..0.032 rows=21 loops=1)
-   ->  Index Scan using idx_tareas_estado_creado on tareas  (cost=0.41..2702.47 rows=16728 width=54) (actual time=0.026..0.028 rows=21 loops=1)
-         Index Cond: ((estado)::text = 'pendiente'::text)
- Planning Time: 0.389 ms
- Execution Time: 0.053 ms
-(5 rows)
-
