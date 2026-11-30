@@ -2,13 +2,13 @@
 
 ## 1. Aprovisionamiento inicial (una sola vez)
 1. **Neon**: crear proyecto `tareas` (PostgreSQL 16, región us-east-2). Copiar la cadena del propietario solo a la terminal local.
-2. Crear roles con contraseñas aleatorias (no quedan en el historial de la shell si se exportan desde un gestor):
+2. Crear roles (una vez). Opción A, sin instalar nada: abrir `db/roles-neon-editor.sql`, reemplazar
+   `CLAVE_OWNER`, `CLAVE_APP` y `CLAVE_RO` por contraseñas aleatorias y ejecutarlo en el **SQL Editor** de Neon.
+   Opción B, con `psql`:
    ```bash
-   export OWNER_PW=$(openssl rand -hex 24) APP_PW=$(openssl rand -hex 24) RO_PW=$(openssl rand -hex 24)
    psql "$NEON_OWNER_URL" -v owner_pw="$OWNER_PW" -v app_pw="$APP_PW" -v ro_pw="$RO_PW" -f db/roles.sql
-   MIGRATION_DATABASE_URL="postgres://tareas_owner:$OWNER_PW@<host>/tareas?sslmode=require" node backend/scripts/migrate.js
-   psql "$NEON_OWNER_URL" -v owner_pw=x -v app_pw=x -v ro_pw=x -f db/roles.sql   # re-aplica permisos (idempotente)
    ```
+   Las tablas las crea el pipeline (`migrate.js` como `tareas_owner`); los privilegios por defecto ya las cubren.
 3. **Render**: *New → Blueprint* apuntando al repositorio (lee `render.yaml`); cargar `DATABASE_URL`, `CORS_ORIGINS`, `LOAD_TEST_TOKEN`.
 4. **Vercel**: importar el repositorio con *Root Directory* `frontend`; definir `VITE_API_URL`.
 5. **GitHub**: crear el entorno `production` con los secretos de `docs/configuracion.md` y, opcionalmente, aprobación manual.

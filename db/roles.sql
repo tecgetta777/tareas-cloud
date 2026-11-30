@@ -16,6 +16,10 @@ WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'tareas_app') \gexec
 SELECT format('CREATE ROLE tareas_ro LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE CONNECTION LIMIT 3', :'ro_pw')
 WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'tareas_ro') \gexec
 
+-- En Neon el administrador no es superusuario (PG16: CREATEROLE sin membresía automática).
+-- Se hace miembro de tareas_owner para poder transferirle el esquema y fijar privilegios por defecto.
+GRANT tareas_owner TO CURRENT_USER;
+
 -- Cerrar el acceso por defecto a la BD y al esquema public
 SELECT format('REVOKE ALL ON DATABASE %I FROM PUBLIC', current_database()) \gexec
 SELECT format('GRANT CONNECT ON DATABASE %I TO tareas_owner, tareas_app, tareas_ro', current_database()) \gexec

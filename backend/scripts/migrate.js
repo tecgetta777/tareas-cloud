@@ -24,4 +24,6 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) {
     console.log(`migración aplicada: ${f}`);
   } catch (e) { await client.query('ROLLBACK'); console.error(`falló ${f}: ${e.message}`); process.exit(1); }
 }
+// La tabla de control no debe ser visible para el rol de la aplicación (mínimo privilegio).
+await client.query(`DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'tareas_app') THEN REVOKE ALL ON schema_migrations FROM tareas_app; END IF; END $$`);
 await client.end();
