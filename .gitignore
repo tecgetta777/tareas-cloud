@@ -8,3 +8,4 @@ dist/
 *.dump
 *.log
 backups/
+perf/node_modules

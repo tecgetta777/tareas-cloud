@@ -1,0 +1,30 @@
+## Verificación de mínimo privilegio (2026-11-30T01:20:36Z) — PostgreSQL 16.15
+tareas_app> SELECT count(*) FROM tareas
+   50000
+tareas_app> DROP TABLE tareas
+   ERROR:  must be owner of table tareas
+tareas_app> CREATE TABLE x(i int)
+   ERROR:  permission denied for schema public
+tareas_app> ALTER TABLE tareas ADD COLUMN x int
+   ERROR:  must be owner of table tareas
+tareas_app> SELECT * FROM schema_migrations
+   ERROR:  permission denied for table schema_migrations
+tareas_app> TRUNCATE tareas
+   ERROR:  permission denied for table tareas
+tareas_app> CREATE ROLE intruso
+   ERROR:  permission denied to create role
+   DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+tareas_ro> SELECT count(*) FROM tareas
+   50000
+tareas_ro> INSERT INTO tareas(titulo) VALUES ('x')
+   ERROR:  cannot execute INSERT in a read-only transaction
+tareas_ro> DELETE FROM tareas
+   ERROR:  cannot execute DELETE in a read-only transaction
+Atributos de roles:
+   rolname    | rolsuper | rolcreatedb | rolcreaterole | rolconnlimit |                           rolconfig                            
+--------------+----------+-------------+---------------+--------------+----------------------------------------------------------------
+ tareas_app   | f        | f           | f             |           20 | {statement_timeout=5s,idle_in_transaction_session_timeout=30s}
+ tareas_owner | f        | f           | f             |           -1 | 
+ tareas_ro    | f        | f           | f             |            3 | {default_transaction_read_only=on}
+(3 rows)
+

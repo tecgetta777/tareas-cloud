@@ -1,0 +1,32 @@
+# Blueprint de Render (infraestructura como código) para el back-end.
+# Los valores marcados sync:false se cargan en el panel/API de Render y NUNCA en este archivo.
+services:
+  - type: web
+    name: tareas-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /health/ready   # Render no enruta tráfico a la nueva versión hasta que responda 200
+    autoDeploy: false                # despliega el pipeline de CI solo si las pruebas pasan
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DB_POOL_MAX
+        value: "5"                   # plan gratuito de Neon: conexiones limitadas
+      - key: LOG_LEVEL
+        value: info
+      - key: RATE_LIMIT_PER_MIN
+        value: "300"
+      - key: CORS_ORIGINS
+        sync: false                  # p. ej. https://tareas-web.vercel.app
+      - key: DATABASE_URL
+        sync: false                  # rol tareas_app, sslmode=require
+      - key: LOAD_TEST_TOKEN
+        sync: false                  # mismo valor que el secreto LOAD_TEST_TOKEN de GitHub
+      - key: METRICS_TOKEN
+        generateValue: true          # Render genera un valor aleatorio

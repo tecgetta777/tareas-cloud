@@ -1,0 +1,11 @@
+HTTP/1.1 500 Internal Server Error
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 338
+ETag: W/"152-Q6LyWwqn4btG2qJ+vL3UJasDxC0"
+Date: Mon, 30 Nov 2026 01:20:09 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"invalid input syntax for type bigint: \"abc\"","stack":"error: invalid input syntax for type bigint: \"abc\"\n    at /home/claude/tareas-cloud/backend/node_modules/pg-pool/index.js:45:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///tmp/base/backend/src/app.js:30:17"}

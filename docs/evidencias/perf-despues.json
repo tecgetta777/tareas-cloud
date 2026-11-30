@@ -1,0 +1,38 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "duration": 15,
+  "connections": 20,
+  "fecha": "2026-11-30T01:25:22.050Z",
+  "resultados": [
+    {
+      "escenario": "GET /health",
+      "req_s": 6320,
+      "p50_ms": 2,
+      "p99_ms": 10,
+      "kb_por_respuesta": 1,
+      "errores": 0,
+      "total": 94796,
+      "p97_5_ms": 8
+    },
+    {
+      "escenario": "GET /api/tareas?estado=pendiente",
+      "req_s": 2225,
+      "p50_ms": 8,
+      "p99_ms": 20,
+      "kb_por_respuesta": 3.8,
+      "errores": 0,
+      "total": 33366,
+      "p97_5_ms": 17
+    },
+    {
+      "escenario": "POST /api/tareas",
+      "req_s": 2596,
+      "p50_ms": 6,
+      "p99_ms": 19,
+      "kb_por_respuesta": 1.1,
+      "errores": 0,
+      "total": 38932,
+      "p97_5_ms": 16
+    }
+  ]
+}

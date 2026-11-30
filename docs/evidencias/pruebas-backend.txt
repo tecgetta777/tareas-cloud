@@ -1,0 +1,74 @@
+
+> tareas-api@1.0.0 test
+> node --test --test-concurrency=1 test/*.test.js
+
+TAP version 13
+# Subtest: liveness y readiness responden 200 con BD disponible
+ok 1 - liveness y readiness responden 200 con BD disponible
+  ---
+  duration_ms: 65.749979
+  type: 'test'
+  ...
+# Subtest: CRUD completo de una tarea
+ok 2 - CRUD completo de una tarea
+  ---
+  duration_ms: 23.701272
+  type: 'test'
+  ...
+# Subtest: listado paginado con cursor, sin duplicados entre páginas
+ok 3 - listado paginado con cursor, sin duplicados entre páginas
+  ---
+  duration_ms: 35.159285
+  type: 'test'
+  ...
+# Subtest: validación de entradas devuelve 400 sin filtrar detalles internos
+ok 4 - validación de entradas devuelve 400 sin filtrar detalles internos
+  ---
+  duration_ms: 11.23313
+  type: 'test'
+  ...
+# Subtest: CORS: solo los orígenes configurados reciben Access-Control-Allow-Origin
+ok 5 - CORS: solo los orígenes configurados reciben Access-Control-Allow-Origin
+  ---
+  duration_ms: 7.545826
+  type: 'test'
+  ...
+# Subtest: cabeceras de seguridad y sin X-Powered-By
+ok 6 - cabeceras de seguridad y sin X-Powered-By
+  ---
+  duration_ms: 1.96585
+  type: 'test'
+  ...
+# Subtest: /metrics exige token y expone métricas de latencia y del pool
+ok 7 - /metrics exige token y expone métricas de latencia y del pool
+  ---
+  duration_ms: 10.772983
+  type: 'test'
+  ...
+# Subtest: el rol de la aplicación no puede alterar el esquema
+ok 8 - el rol de la aplicación no puede alterar el esquema
+  ---
+  duration_ms: 13.555499
+  type: 'test'
+  ...
+# Subtest: rate limit: 429 al superar el límite, salvo con token de prueba de carga
+ok 9 - rate limit: 429 al superar el límite, salvo con token de prueba de carga
+  ---
+  duration_ms: 24.420204
+  type: 'test'
+  ...
+# Subtest: configuración: rechaza CORS "*" y exige variables en producción
+ok 10 - configuración: rechaza CORS "*" y exige variables en producción
+  ---
+  duration_ms: 1.441958
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 437.109839
