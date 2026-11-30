@@ -5,7 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-concurrency: { group: deploy-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 permissions: { contents: read }
 
 jobs:
@@ -85,7 +87,7 @@ jobs:
         id: render
         run: bash scripts/deploy-render.sh "$GITHUB_SHA"
       - name: Desplegar front-end en Vercel (build de producción)
-        working-directory: frontend
+        # Desde la raíz: el proyecto de Vercel ya tiene Root Directory = frontend
         run: |
           npm i -g vercel@latest
           vercel pull --yes --environment=production --token=$VERCEL_TOKEN
@@ -97,14 +99,15 @@ jobs:
         if: failure() && steps.render.outputs.deploy_previo != ''
         run: |
           bash scripts/rollback.sh "${{ steps.render.outputs.deploy_previo }}"
-          cd frontend && npx vercel@latest rollback --yes --token=$VERCEL_TOKEN || true
+          npx vercel@latest rollback --yes --token=$VERCEL_TOKEN || true
       - name: Rendimiento post-despliegue (umbral p97,5 < 800 ms)
         run: |
           cd backend && npm ci && cd ..
           ln -s ../backend/node_modules perf/node_modules
           BASE_URL="${{ vars.API_URL }}" PERF_SOLO_LECTURA=1 node perf/load.mjs 20 10 perf-prod.json
-        env: { LOAD_TEST_TOKEN: "${{ secrets.LOAD_TEST_TOKEN }}" }
           jq -e '[.resultados[] | select(.p97_5_ms > 800 or .errores > 0)] | length == 0' perf-prod.json
+        env:
+          LOAD_TEST_TOKEN: ${{ secrets.LOAD_TEST_TOKEN }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: perf-prod, path: perf-prod.json, if-no-files-found: ignore }
